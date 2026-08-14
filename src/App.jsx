@@ -15,7 +15,7 @@ function Hero() {
         <h1 className="mt-5 text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">Harsh Kumar</h1>
         <p className="mt-5 text-xl font-semibold text-slate-200 sm:text-2xl">Software Developer / Full Stack Developer</p>
         <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-          Computer Science and Engineering graduate with hands-on experience in full stack development, REST APIs, database management, debugging, testing, and SDLC.
+          B.Tech Computer Science graduate/final-year student building practical, responsive, and maintainable web applications with React, Node.js, databases, and clean user experiences.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="#projects" className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-950">
@@ -29,6 +29,14 @@ function Hero() {
           <a aria-label="GitHub profile" href={profileLinks.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiGithub /></a>
           <a aria-label="LinkedIn profile" href={profileLinks.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiLinkedin /></a>
           <a aria-label="LeetCode profile" href={profileLinks.leetcode} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><SiLeetcode /></a>
+          <a href={profileLinks.resume} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 focus:ring-offset-slate-950">
+            Download Resume <FiDownload aria-hidden="true" />
+          </a>
+        </div>
+        <div className="mt-7 flex gap-4" aria-label="Profile links">
+          <a aria-label="GitHub profile" href={profileLinks.github} className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiGithub /></a>
+          <a aria-label="LinkedIn profile" href={profileLinks.linkedin} className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiLinkedin /></a>
+          <a aria-label="LeetCode profile" href={profileLinks.leetcode} className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><SiLeetcode /></a>
         </div>
       </motion.div>
       <motion.div className={`${cardClass} relative overflow-hidden`} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.55, ease: 'easeOut', delay: 0.1 }}>
