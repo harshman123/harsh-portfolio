@@ -3,7 +3,7 @@ import { FiArrowRight, FiDownload, FiExternalLink, FiGithub, FiLinkedin, FiMail 
 import { SiLeetcode } from 'react-icons/si';
 import Navbar from './components/Navbar';
 import Section from './components/Section';
-import { achievements, profileLinks, projects, skills } from './data/portfolio';
+import { achievements, certification, profileLinks, projects, responsibility, skillGroups } from './data/portfolio';
 
 const cardClass = 'rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl shadow-slate-950/20';
 
@@ -21,6 +21,14 @@ function Hero() {
           <a href="#projects" className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-950">
             View Projects <FiArrowRight aria-hidden="true" />
           </a>
+          <span className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white/80" title="Add a resume file to the project to enable this download" aria-disabled="true">
+            Download Resume <FiDownload aria-hidden="true" />
+          </span>
+        </div>
+        <div className="mt-7 flex gap-4" aria-label="Profile links">
+          <a aria-label="GitHub profile" href={profileLinks.github} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiGithub /></a>
+          <a aria-label="LinkedIn profile" href={profileLinks.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><FiLinkedin /></a>
+          <a aria-label="LeetCode profile" href={profileLinks.leetcode} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-300 transition hover:border-teal-300/60 hover:text-white"><SiLeetcode /></a>
           <a href={profileLinks.resume} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 focus:ring-offset-slate-950">
             Download Resume <FiDownload aria-hidden="true" />
           </a>
@@ -59,8 +67,8 @@ function ProjectCard({ project }) {
         {project.features.map((feature) => <li key={feature}>• {feature}</li>)}
       </ul>
       <div className="mt-auto flex gap-3 pt-6">
-        <a href={project.liveUrl} className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950">Live Demo <FiExternalLink /></a>
-        <a href={project.githubUrl} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-white">GitHub <FiGithub /></a>
+        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950">Live Demo <FiExternalLink /></a>
+        <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-white">GitHub <FiGithub /></a>
       </div>
     </article>
   );
@@ -73,31 +81,44 @@ export default function App() {
       <main>
         <Hero />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Section id="about" eyebrow="About" title="Developer focused on practical, user-friendly web products" description="Harsh Kumar is a B.Tech Computer Science student/graduate preparing for Software Developer, Frontend Developer, and Full Stack Developer roles. His work emphasizes readable code, responsive interfaces, and dependable application structure." />
+          <Section id="about" eyebrow="About" title="Developer focused on practical, user-friendly web products" description="Harsh Kumar is a Computer Science and Engineering graduate targeting Software Developer, Full Stack Developer, and Frontend Developer roles. His work spans REST APIs, database management, software development, debugging, testing, and SDLC." />
           <Section id="skills" eyebrow="Skills" title="Core technologies">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {skills.map((skill) => <div key={skill} className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-center text-sm font-semibold text-slate-200">{skill}</div>)}
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {skillGroups.map((group) => (
+                <div key={group.category} className={cardClass}>
+                  <h3 className="text-lg font-bold text-white">{group.category}</h3>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {group.items.map((skill) => <span key={skill} className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-200">{skill}</span>)}
+                  </div>
+                </div>
+              ))}
             </div>
           </Section>
           <Section id="experience" eyebrow="Experience" title="Professional experience">
             <div className={cardClass}>
-              <div className="flex flex-col justify-between gap-3 sm:flex-row"><div><h3 className="text-xl font-bold text-white">Software Engineer Intern</h3><p className="mt-1 text-slate-300">STC Northern Railway, Lucknow</p></div><p className="font-semibold text-teal-300">June 2025 – July 2025</p></div>
+              <div className="flex flex-col justify-between gap-3 sm:flex-row"><div><h3 className="text-xl font-bold text-white">Software Engineer Intern</h3><p className="mt-1 text-slate-300">STC Northern Railway, Lucknow</p><p className="mt-3 font-semibold text-slate-200">Project: CRM / Lead Management System</p></div><p className="font-semibold text-teal-300">June 2025 – July 2025</p></div><ul className="mt-5 space-y-2 text-sm leading-6 text-slate-300"><li>• Developed a full-stack CRM (Lead Management System) using React.js, Node.js, Express.js and MongoDB.</li><li>• Implemented JWT authentication and role-based access control for Admin and Member users.</li><li>• Built lead creation, assignment, status tracking and dashboard modules.</li><li>• Used Git for version control, testing and debugging.</li><li>• Deployed the application using Vercel and Render.</li></ul>
             </div>
           </Section>
-          <Section id="projects" eyebrow="Projects" title="Selected project work" description="Project links and screenshots are placeholders until final URLs and images are provided.">
+          <Section id="projects" eyebrow="Projects" title="Selected project work" description="Full-stack and frontend projects with verified live demo and GitHub links.">
             <div className="grid gap-6 lg:grid-cols-3">{projects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
           </Section>
           <Section id="leetcode" eyebrow="Problem solving" title="LeetCode / Problem Solving" description="LeetCode statistics are intentionally not listed until verified numbers are provided.">
-            <div className={cardClass}><p className="text-center text-slate-300">Profile link placeholder is available in the hero section. Verified problem-solving highlights can be added later.</p></div>
+            <div className={`${cardClass} text-center`}><p className="text-slate-300">LeetCode statistics are intentionally not displayed until verified counts, rankings, or ratings are provided.</p><a href={profileLinks.leetcode} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 font-bold text-slate-950">View LeetCode Profile <SiLeetcode /></a></div>
           </Section>
-          <Section id="achievements" eyebrow="Achievements" title="Achievements">
-            <div className={cardClass}><ul className="space-y-2 text-slate-300">{achievements.map((item) => <li key={item}>• {item}</li>)}</ul></div>
+          <Section id="achievements" eyebrow="Achievements" title="Achievements & certification">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className={cardClass}><h3 className="text-xl font-bold text-white">Achievement</h3><ul className="mt-4 space-y-2 text-slate-300">{achievements.map((item) => <li key={item}>• {item}</li>)}</ul></div>
+              <div className={cardClass}><h3 className="text-xl font-bold text-white">Certification</h3><p className="mt-4 font-semibold text-slate-200">{certification.title}</p><p className="mt-2 text-slate-300">{certification.focus}</p><p className="mt-2 text-slate-300">{certification.issuer}</p><p className="mt-2 font-semibold text-teal-300">{certification.year}</p></div>
+            </div>
           </Section>
           <Section id="education" eyebrow="Education" title="Academic background">
-            <div className={cardClass}><h3 className="text-xl font-bold text-white">B.Tech Computer Science and Engineering</h3><p className="mt-2 text-slate-300">University of Lucknow</p><p className="mt-2 font-semibold text-teal-300">2022–2026</p></div>
+            <div className={cardClass}><h3 className="text-xl font-bold text-white">B.Tech in Computer Science and Engineering</h3><p className="mt-2 text-slate-300">University of Lucknow</p><p className="mt-2 font-semibold text-teal-300">2022–2026</p><p className="mt-2 text-slate-300">CGPA: 7.6</p></div>
           </Section>
-          <Section id="contact" eyebrow="Contact" title="Let’s connect" description="Interested recruiters and collaborators can use the placeholders below until final contact links are added.">
-            <div className="flex flex-col justify-center gap-3 sm:flex-row"><a href={profileLinks.email} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 font-bold text-slate-950"><FiMail /> Email</a><a href={profileLinks.linkedin} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-bold text-white"><FiLinkedin /> LinkedIn</a></div>
+          <Section id="responsibility" eyebrow="Responsibility" title="Position of responsibility">
+            <div className={cardClass}><h3 className="text-xl font-bold text-white">{responsibility.role}</h3><p className="mt-2 text-slate-300">{responsibility.organization}</p><p className="mt-4 leading-7 text-slate-300">{responsibility.description}</p></div>
+          </Section>
+          <Section id="contact" eyebrow="Contact" title="Let’s connect" description="Use the verified links below to reach Harsh Kumar.">
+            <div className="flex flex-col justify-center gap-3 sm:flex-row"><a href={profileLinks.email} className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-300 px-5 py-3 font-bold text-slate-950"><FiMail /> Email</a><a href={profileLinks.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-bold text-white"><FiLinkedin /> LinkedIn</a><a href={profileLinks.github} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-bold text-white"><FiGithub /> GitHub</a></div>
           </Section>
         </div>
       </main>

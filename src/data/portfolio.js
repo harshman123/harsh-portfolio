@@ -10,61 +10,89 @@ export const navItems = [
 ];
 
 export const profileLinks = {
-  resume: '#',
-  github: '#',
-  linkedin: '#',
-  leetcode: '#',
-  email: '#',
+  resume: '',
+  github: 'https://github.com/harshman123',
+  linkedin: 'https://www.linkedin.com/in/harsh-kumar-a4b7522ab',
+  leetcode: 'https://leetcode.com/u/harshman_123/',
+  email: 'mailto:keshari321harsh@gmail.com',
 };
 
-export const skills = [
-  'Java',
-  'JavaScript',
-  'HTML',
-  'CSS',
-  'React',
-  'Node.js',
-  'Express.js',
-  'MongoDB',
-  'MySQL',
-  'Tailwind CSS',
-  'Git',
-  'GitHub',
+export const skillGroups = [
+  { category: 'Languages', items: ['Java', 'Python', 'JavaScript', 'SQL'] },
+  { category: 'Frontend', items: ['HTML', 'CSS', 'React.js', 'Responsive Web Design', 'Angular', 'Tailwind CSS'] },
+  { category: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.IO', 'Spring Boot', 'HTTP/HTTPS'] },
+  { category: 'Database', items: ['MongoDB', 'MySQL', 'Database Design', 'Data Modeling'] },
+  { category: 'Software Engineering', items: ['OOP', 'SDLC', 'Agile', 'Debugging', 'Testing', 'CI/CD (Basics)'] },
+  { category: 'Tools', items: ['Git', 'GitHub', 'Docker', 'AWS (Basics)', 'Postman', 'Cursor', 'GitHub Copilot', 'MS Office'] },
 ];
 
 export const projects = [
   {
     title: 'Lead Management System',
-    description:
-      'A structured web application concept for tracking leads, organizing follow-ups, and supporting cleaner sales workflow visibility.',
-    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-    features: ['Lead capture and status tracking', 'Searchable lead records', 'Role-ready dashboard layout'],
-    liveUrl: '#',
-    githubUrl: '#',
+    description: 'A full-stack CRM application for managing leads, users and lead pipelines.',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
+    features: [
+      'JWT authentication',
+      'Admin and Member role-based access',
+      'Lead creation',
+      'Lead assignment',
+      'Lead status tracking',
+      'Dashboard',
+      'Search/filter functionality',
+    ],
+    liveUrl: 'https://lead-management-system-client-5z7izoxpe.vercel.app/dashboard',
+    githubUrl: 'https://github.com/harshman123/lead-management-system',
     accent: 'from-teal-400/20 to-cyan-400/10',
-  },
-  {
-    title: 'Real-time Chat App',
-    description:
-      'A responsive messaging application concept focused on clean conversations, practical user flows, and real-time communication patterns.',
-    technologies: ['React', 'Node.js', 'Express.js', 'JavaScript', 'CSS'],
-    features: ['Real-time message interface', 'Conversation-focused UI', 'Responsive chat layout'],
-    liveUrl: '#',
-    githubUrl: '#',
-    accent: 'from-blue-400/20 to-indigo-400/10',
   },
   {
     title: 'Smart Parking Management System',
     description:
-      'A parking operations application concept for managing availability, bookings, and admin visibility through a simple digital interface.',
-    technologies: ['JavaScript', 'React', 'Node.js', 'MySQL', 'Tailwind CSS'],
-    features: ['Parking slot availability view', 'Booking-oriented workflow', 'Admin-friendly management screens'],
-    liveUrl: '#',
-    githubUrl: '#',
+      'A full-stack parking management application that allows users to find and manage parking through a digital interface.',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+    features: [
+      'Secure authentication',
+      'REST API integration',
+      'Frontend and backend integration',
+      'Parking/slot management workflow',
+      'Database operations',
+      'MongoDB',
+      'Modular application structure',
+    ],
+    liveUrl: 'https://vehicle-parking-96.vercel.app/',
+    githubUrl: 'https://github.com/harshman123/vehicle-parking',
     accent: 'from-emerald-400/20 to-lime-400/10',
+  },
+  {
+    title: 'Real-Time Chat Application',
+    description: 'A real-time messaging application built with React, Node.js, Express.js and Socket.IO.',
+    technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO'],
+    features: [
+      'Real-time messaging',
+      'WebSocket communication using Socket.IO',
+      'REST APIs',
+      'Responsive React interface',
+      'MongoDB data storage',
+      'User authentication',
+      'Deployment on Vercel/Render',
+    ],
+    liveUrl: 'https://lets-chat-roan.vercel.app/',
+    githubUrl: 'https://github.com/harshman123/realtime-chat-app',
+    accent: 'from-blue-400/20 to-indigo-400/10',
   },
 ];
 
-export const achievements = [
-  'Achievements will be added after verified details are provided.',
-];
+export const achievements = ['Secured Global Rank 11,593 in TCS CodeVita Season 13.'];
+
+export const certification = {
+  title: 'Samsung Innovation Campus (SIC)',
+  focus: 'Artificial Intelligence',
+  issuer: 'Samsung Electronics & ESSCI',
+  year: '2025',
+};
+
+export const responsibility = {
+  role: 'Member – College Cultural Society',
+  organization: 'University of Lucknow',
+  description:
+    'Organized and coordinated college cultural and technical events while collaborating with cross-functional teams.',
+};
